@@ -1,0 +1,17 @@
+{
+  "tests_passed": false,
+  "total_tests": 9,
+  "failed_tests": 4,
+  "execution_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/scratch/41903984b7ac/multi-agent-dev-squad/.venv/bin/python\nrootdir: /tmp/squad-hyzn740c\ncollecting ... collected 9 items\n\ntest_solution.py::test_burst FAILED                                      [ 11%]\ntest_solution.py::test_microsecond FAILED                                [ 22%]\ntest_solution.py::test_partial_and_cap FAILED                            [ 33%]\ntest_solution.py::test_invalid[0] PASSED                                 [ 44%]\ntest_solution.py::test_invalid[-1] PASSED                                [ 55%]\ntest_solution.py::test_invalid[nan] PASSED                               [ 66%]\ntest_solution.py::test_invalid[inf] PASSED                               [ 77%]\ntest_solution.py::test_invalid[True] PASSED                              [ 88%]\ntest_solution.py::test_concurrent FAILED                                 [100%]\n\n=================================== FAILURES ===================================\n__________________________________ test_burst __________________________________\ntest_solution.py:10: in test_burst\n    assert bucket.allow(3)\nE   assert False\nE    +  where False = allow(3)\nE    +    where allow = <solution.TokenBucket object at 0x7f5ec12d8da0>.allow\n_______________________________ test_microsecond _______________________________\ntest_solution.py:17: in test_microsecond\n    assert bucket.allow()\nE   assert False\nE    +  where False = allow()\nE    +    where allow = <solution.TokenBucket object at 0x7f5ec12bfa70>.allow\n_____________________________ test_partial_and_cap _____________________________\ntest_solution.py:25: in test_partial_and_cap\n    assert bucket.allow()\nE   assert False\nE    +  where False = allow()\nE    +    where allow = <solution.TokenBucket object at 0x7f5ec12d9340>.allow\n_______________________________ test_concurrent ________________________________\ntest_solution.py:50: in test_concurrent\n    assert sum(results) == 5\nE   assert 4 == 5\nE    +  where 4 = sum([True, True, True, True, False, False, ...])\n-------------- generated xml file: /tmp/squad-hyzn740c/result.xml --------------\n=========================== short test summary info ============================\nFAILED test_solution.py::test_burst - assert False\nFAILED test_solution.py::test_microsecond - assert False\nFAILED test_solution.py::test_partial_and_cap - assert False\nFAILED test_solution.py::test_concurrent - assert 4 == 5\n========================= 4 failed, 5 passed in 0.04s ==========================\n\n",
+  "review_feedback": [
+    "E   assert 4 == 5",
+    "E    +  where 4 = sum([True, True, True, True, False, False, ...])",
+    "FAILED test_solution.py::test_burst - assert False",
+    "FAILED test_solution.py::test_microsecond - assert False",
+    "FAILED test_solution.py::test_partial_and_cap - assert False",
+    "FAILED test_solution.py::test_concurrent - assert 4 == 5",
+    "Exact capacity must be allowed. Reject only amounts greater than the balance."
+  ],
+  "status": "NEEDS_REVISION",
+  "exit_code": 1
+}

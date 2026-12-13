@@ -1,0 +1,31 @@
+from math import isfinite
+from threading import Lock
+from time import monotonic_ns
+
+
+def positive(value):
+    if type(value) not in (float, int) or not isfinite(value) or value <= 0:
+        raise ValueError("Expected a positive finite number")
+    return value
+
+
+class TokenBucket:
+    def __init__(self, capacity, rate, clock=monotonic_ns):
+        self.capacity = positive(capacity)
+        self.rate = positive(rate)
+        self.clock = clock
+        self.balance = capacity
+        self.last = clock() // 1000
+        self.lock = Lock()
+
+    def allow(self, tokens=1):
+        positive(tokens)
+        with self.lock:
+            now = max(self.last, self.clock() // 1000)
+            earned = (now - self.last) * self.rate / 1_000_000
+            self.balance = min(self.capacity, self.balance + earned)
+            self.last = now
+            if self.balance <= tokens:
+                return False
+            self.balance -= tokens
+            return True

@@ -1,0 +1,76 @@
+--- draft/sandbox.py
++++ src/sandbox.py
+@@ -86,5 +86,12 @@
+ sys.path.insert(0,'.')
+ import pytest
+-sys.exit(pytest.main(['-v','--tb=short','-p','no:cacheprovider','--junitxml=result.xml','test_solution.py']))
++class Gate:
++    def pytest_sessionfinish(self, session, exitstatus):
++        stats = session.config.pluginmanager.getplugin("terminalreporter").stats
++        if exitstatus == 0 and (not stats.get("passed") or stats.get("skipped") or stats.get("xfailed") or stats.get("xpassed")):
++            print("QA rejected skipped or incomplete tests.", file=sys.stderr)
++            session.exitstatus = 1
++
++sys.exit(pytest.main(['-v','--tb=short','-p','no:cacheprovider','--junitxml=result.xml','test_solution.py'], plugins=[Gate()]))
+ """
+ 
+@@ -97,4 +104,10 @@
+         audit(code.implementation_code)
+         audit(code.test_code)
++        tree = ast.parse(code.implementation_code)
++        if not any(
++            isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.Assign, ast.AnnAssign))
++            for n in tree.body
++        ):
++            raise ValueError("Implementation must define a public object.")
+     except (SyntaxError, ValueError, RecursionError) as exc:
+         return Execution(exit_code=65, stdout="", stderr=f"Preflight rejected: {exc}")
+@@ -106,4 +119,31 @@
+         ]:
+             (root / name).write_text(source, encoding="utf8")
++        lint = subprocess.run(
++            [
++                sys.executable,
++                "-I",
++                "-m",
++                "ruff",
++                "check",
++                "--no-cache",
++                "--isolated",
++                "--select",
++                "E9,F63,F7,F82",
++                "solution.py",
++                "test_solution.py",
++            ],
++            cwd=root,
++            env={"HOME": folder, "TMPDIR": folder},
++            shell=False,
++            capture_output=True,
++            text=True,
++            timeout=3,
++        )
++        if lint.returncode:
++            return Execution(
++                exit_code=lint.returncode,
++                stdout=lint.stdout[-3000:],
++                stderr=lint.stderr[-3000:],
++            )
+         with (root / "out").open("wb") as out, (root / "err").open("wb") as err:
+             proc = subprocess.run(
+--- draft/schemas.py
++++ src/schemas.py
+@@ -52,4 +52,5 @@
+             or self.tests_passed != (self.status == "PASSED")
+             or self.failed_tests > self.total_tests
++            or (self.tests_passed and (self.failed_tests or self.total_tests == 0))
+         ):
+             raise ValueError("Inconsistent test results")
+--- draft/orchestrator.py
++++ src/orchestrator.py
+@@ -26,4 +26,6 @@
+     notify: Callable = lambda *args: None,
+ ) -> Build:
++    if generate is not None and runner is run:
++        raise ValueError("Generated code needs a separate worker.")
+     spec = await asyncio.to_thread(spec_agent.specify, request, generate)
+     notify("Spec", spec)

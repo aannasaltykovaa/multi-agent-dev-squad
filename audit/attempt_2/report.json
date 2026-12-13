@@ -1,0 +1,9 @@
+{
+  "tests_passed": true,
+  "total_tests": 9,
+  "failed_tests": 0,
+  "execution_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/scratch/41903984b7ac/multi-agent-dev-squad/.venv/bin/python\nrootdir: /tmp/squad-2rtv9k76\ncollecting ... collected 9 items\n\ntest_solution.py::test_burst PASSED                                      [ 11%]\ntest_solution.py::test_microsecond PASSED                                [ 22%]\ntest_solution.py::test_partial_and_cap PASSED                            [ 33%]\ntest_solution.py::test_invalid[0] PASSED                                 [ 44%]\ntest_solution.py::test_invalid[-1] PASSED                                [ 55%]\ntest_solution.py::test_invalid[nan] PASSED                               [ 66%]\ntest_solution.py::test_invalid[inf] PASSED                               [ 77%]\ntest_solution.py::test_invalid[True] PASSED                              [ 88%]\ntest_solution.py::test_concurrent PASSED                                 [100%]\n\n-------------- generated xml file: /tmp/squad-2rtv9k76/result.xml --------------\n============================== 9 passed in 0.02s ===============================\n\n",
+  "review_feedback": [],
+  "status": "PASSED",
+  "exit_code": 0
+}

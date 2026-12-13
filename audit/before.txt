@@ -1,0 +1,22 @@
+.............FF......F                                                   [100%]
+=================================== FAILURES ===================================
+___________________________ test_skip_cannot_approve ___________________________
+tests/test_sandbox.py:63: in test_skip_cannot_approve
+    assert not result.tests_passed
+E   AssertionError: assert not True
+E    +  where True = Execution(exit_code=0, stdout='============================= test session starts ==============================\nplatf...======================= 1 skipped in 0.01s ==============================\n', stderr='', total_tests=1, failed_tests=0).tests_passed
+_____________________ test_missing_solution_cannot_approve _____________________
+tests/test_sandbox.py:68: in test_missing_solution_cannot_approve
+    assert not result.tests_passed
+E   AssertionError: assert not True
+E    +  where True = Execution(exit_code=0, stdout='============================= test session starts ==============================\nplatf...======================= 1 passed in 0.01s ===============================\n', stderr='', total_tests=1, failed_tests=0).tests_passed
+___________________________ test_inconsistent_report ___________________________
+tests/test_schemas.py:26: in test_inconsistent_report
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+=========================== short test summary info ============================
+FAILED tests/test_sandbox.py::test_skip_cannot_approve - AssertionError: asse...
+FAILED tests/test_sandbox.py::test_missing_solution_cannot_approve - Assertio...
+FAILED tests/test_schemas.py::test_inconsistent_report - Failed: DID NOT RAIS...
+3 failed, 19 passed in 3.39s

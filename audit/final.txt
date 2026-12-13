@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- project
+cachedir: .pytest_cache
+rootdir: project
+configfile: pyproject.toml
+testpaths: tests
+plugins: asyncio-1.5.0, anyio-4.16.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 25 items
+
+tests/test_orchestration.py::test_first_pass PASSED                      [  4%]
+tests/test_orchestration.py::test_limit PASSED                           [  8%]
+tests/test_orchestration.py::test_real_repair PASSED                     [ 12%]
+tests/test_orchestration.py::test_context_partition PASSED               [ 16%]
+tests/test_orchestration.py::test_external_generation_requires_worker PASSED [ 20%]
+tests/test_sandbox.py::test_pass PASSED                                  [ 24%]
+tests/test_sandbox.py::test_fail PASSED                                  [ 28%]
+tests/test_sandbox.py::test_timeout PASSED                               [ 32%]
+tests/test_sandbox.py::test_cleanup PASSED                               [ 36%]
+tests/test_sandbox.py::test_policy[import os] PASSED                     [ 40%]
+tests/test_sandbox.py::test_policy[open('file')] PASSED                  [ 44%]
+tests/test_sandbox.py::test_policy[import socket] PASSED                 [ 48%]
+tests/test_sandbox.py::test_policy[exec('x=1')] PASSED                   [ 52%]
+tests/test_sandbox.py::test_policy[import subprocess] PASSED             [ 56%]
+tests/test_sandbox.py::test_skip_cannot_approve PASSED                   [ 60%]
+tests/test_sandbox.py::test_missing_solution_cannot_approve PASSED       [ 64%]
+tests/test_sandbox.py::test_worker_endpoint PASSED                       [ 68%]
+tests/test_schemas.py::test_round_trip PASSED                            [ 72%]
+tests/test_schemas.py::test_invalid_spec PASSED                          [ 76%]
+tests/test_schemas.py::test_invalid_attempt[0] PASSED                    [ 80%]
+tests/test_schemas.py::test_invalid_attempt[5] PASSED                    [ 84%]
+tests/test_schemas.py::test_invalid_attempt[2] PASSED                    [ 88%]
+tests/test_schemas.py::test_invalid_attempt[True] PASSED                 [ 92%]
+tests/test_schemas.py::test_inconsistent_report PASSED                   [ 96%]
+tests/test_ui.py::test_demo PASSED                                       [100%]
+
+============================== 25 passed in 5.20s ==============================

@@ -1,0 +1,50 @@
+import threading
+
+import pytest
+
+from solution import TokenBucket
+
+
+def test_burst():
+    bucket = TokenBucket(3, 1, lambda: 0)
+    assert bucket.allow(3)
+    assert not bucket.allow()
+
+
+def test_microsecond():
+    times = iter([0, 0, 999, 1000])
+    bucket = TokenBucket(1, 1_000_000, lambda: next(times))
+    assert bucket.allow()
+    assert not bucket.allow()
+    assert bucket.allow()
+
+
+def test_partial_and_cap():
+    times = iter([0, 0, 250_000_000, 500_000_000, 9_000_000_000, 9_000_000_000])
+    bucket = TokenBucket(1, 2, lambda: next(times))
+    assert bucket.allow()
+    assert not bucket.allow()
+    assert bucket.allow()
+    assert bucket.allow()
+    assert not bucket.allow()
+
+
+@pytest.mark.parametrize("bad", [0, -1, float("nan"), float("inf"), True])
+def test_invalid(bad):
+    with pytest.raises(ValueError):
+        TokenBucket(bad, 1)
+    with pytest.raises(ValueError):
+        TokenBucket(1, bad)
+    with pytest.raises(ValueError):
+        TokenBucket(1, 1).allow(bad)
+
+
+def test_concurrent():
+    bucket = TokenBucket(5, 1, lambda: 0)
+    results = []
+    threads = [threading.Thread(target=lambda: results.append(bucket.allow())) for _ in range(12)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert sum(results) == 5

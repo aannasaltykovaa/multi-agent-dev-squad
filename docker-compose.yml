@@ -1,0 +1,27 @@
+services:
+  web:
+    build: .
+    ports: ["127.0.0.1:8501:8501"]
+    networks: [default, review]
+    depends_on: [runner]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      SQUAD_WORKER: enabled
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  runner:
+    build: .
+    command: ["uvicorn","src.worker:app","--host","0.0.0.0","--port","8000","--no-access-log"]
+    networks: [review]
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 96
+    mem_limit: 768m
+    cpus: 1
+    init: true
+networks:
+  review:
+    internal: true
